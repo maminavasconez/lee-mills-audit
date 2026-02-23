@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Audit: Lee Mills</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --off-black: #111111;
+    --card: #161616;
+    --border: #242424;
+    --purple: #8B5CF6;
+    --purple-dim: #4C1D95;
+    --white: #F5F5F0;
+    --muted: #6B6B6B;
+    --green: #22C55E;
+    --red: #EF4444;
+    --amber: #F59E0B;
+    --text: #D4D4D0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.6;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; padding: 0 32px 80px; }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 0 80px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 100px;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -32px; right: -32px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple), transparent);
+  }
+
+  .cover-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--purple);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+
+  .cover-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 130px);
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s ease forwards;
+  }
+
+  .cover-title span { color: var(--purple); }
+
+  .cover-subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 54px);
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 64px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.45s ease forwards;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s ease forwards;
+  }
+
+  .cover-meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .cover-score-strip {
+    position: absolute;
+    right: 0;
+    top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeLeft 0.8s 0.7s ease forwards;
+  }
+
+  .cover-score-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+  }
+
+  .cover-score-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--purple);
+    letter-spacing: -0.02em;
+  }
+
+  .cover-score-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* SECTIONS */
+  .section { margin-bottom: 100px; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--purple);
+    letter-spacing: 0.1em;
+    padding-top: 8px;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+
+  /* SCORECARD */
+  .score-grid { display: grid; gap: 3px; }
+
+  .score-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 80px;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--score-color, var(--muted));
+    transition: border-color 0.2s;
+  }
+
+  .score-row:hover { border-color: var(--purple); border-left-color: var(--score-color); }
+
+  .score-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .score-bar-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--score-color);
+    width: var(--score-width);
+    animation: barGrow 1s ease forwards;
+    transform-origin: left;
+  }
+
+  @keyframes barGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .score-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    grid-column: 1 / -1;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+  }
+
+  .score-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--score-color);
+    text-align: right;
+    letter-spacing: 0.05em;
+  }
+
+  /* DIAGNOSIS */
+  .diagnosis {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    padding: 28px 32px;
+    margin-bottom: 16px;
+  }
+
+  .diagnosis-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--purple);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .diagnosis-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .diagnosis-body {
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  /* COMPARE */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin: 20px 0;
+  }
+
+  .compare-box {
+    padding: 22px 26px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .compare-box.before { border-top: 2px solid var(--red); }
+  .compare-box.after { border-top: 2px solid var(--green); }
+
+  .compare-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .before .compare-tag { color: var(--red); }
+  .after .compare-tag { color: var(--green); }
+
+  .compare-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+  }
+
+  .compare-note {
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* ABOUT STRUCTURE */
+  .about-structure {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 20px 0;
+  }
+
+  .about-row {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .about-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--purple);
+    line-height: 1;
+    padding-top: 14px;
+  }
+
+  .about-content {
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .about-content.highlight { background: rgba(139,92,246,0.08); border-color: var(--purple-dim); }
+
+  .about-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--purple);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .about-desc { font-size: 13px; color: var(--text); line-height: 1.6; }
+
+  /* LEAD MAGNETS */
+  .magnet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .magnet-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 26px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .magnet-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--purple);
+  }
+
+  .magnet-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--purple), transparent);
+  }
+
+  .magnet-icon {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--purple-dim);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .magnet-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .magnet-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .magnet-cta {
+    margin-top: 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--purple);
+    text-transform: uppercase;
+  }
+
+  /* CHANNEL MATRIX */
+  .channel-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin: 24px 0;
+  }
+
+  .channel-box {
+    padding: 26px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .channel-box-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+
+  .channel-box.yes .channel-box-title { color: var(--green); }
+  .channel-box.no .channel-box-title { color: var(--red); }
+
+  .channel-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--text);
+    align-items: flex-start;
+  }
+
+  .channel-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .yes .channel-dot { background: var(--green); }
+  .no .channel-dot { background: var(--red); }
+
+  /* POST ANALYSIS */
+  .post-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 24px 0;
+  }
+
+  .post-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .post-original {
+    padding: 16px 18px;
+    background: rgba(239,68,68,0.04);
+    border-right: 1px solid var(--border);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .post-verdict {
+    padding: 16px 20px;
+    background: var(--card);
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .post-verdict strong {
+    color: var(--white);
+    font-weight: 700;
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* FRAMEWORK */
+  .framework {
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-top: 32px;
+  }
+
+  .framework-header {
+    background: var(--off-black);
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--purple);
+    text-transform: uppercase;
+  }
+
+  .framework-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .framework-row:last-child { border-bottom: none; }
+
+  .framework-label {
+    padding: 16px 18px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    color: var(--purple);
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+  }
+
+  .framework-content {
+    padding: 16px 22px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  .framework-content em {
+    display: block;
+    font-family: 'Instrument Serif', serif;
+    font-size: 13.5px;
+    color: var(--white);
+    margin-top: 6px;
+  }
+
+  /* PRIORITIES */
+  .priority-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .priority-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: transform 0.15s;
+  }
+
+  .priority-item:hover { transform: translateX(4px); }
+  .priority-item.top { background: rgba(139,92,246,0.06); border-left: 2px solid var(--purple); }
+
+  .priority-num {
+    padding: 18px 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--purple);
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .priority-content { padding: 18px 22px; }
+
+  .priority-action {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .priority-why {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+  }
+
+  .footer-brand span { color: var(--purple); }
+
+  .footer-tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .spacer { height: 32px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @media (max-width: 640px) {
+    .compare, .magnet-grid, .channel-matrix { grid-template-columns: 1fr; }
+    .post-item, .framework-row, .priority-item { grid-template-columns: 1fr; }
+    .cover-score-strip { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-score-strip">
+      <div class="cover-score-label">OVERALL SCORE</div>
+      <div class="cover-score-big">4</div>
+      <div class="cover-score-sub">out of 10<br>strong credentials,<br>room to package better</div>
+    </div>
+
+    <div class="cover-eyebrow">Click Cult / LinkedIn Audit / February 2026</div>
+    <div class="cover-title">LEE <span>MILLS</span></div>
+    <div class="cover-subtitle">CEO & CO-FOUNDER, PIXLY</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Focus</div>
+        <div class="cover-meta-value">Construction SaaS</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">ICP</div>
+        <div class="cover-meta-value">Contractors, Building Owners</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Stage</div>
+        <div class="cover-meta-value">Growth / Fundraising</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 SCORECARD -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">01 /</div>
+      <div class="section-title">PROFILE SCORECARD</div>
+    </div>
+
+    <div class="score-grid">
+      <div class="score-row" style="--score-color: #EF4444; --score-width: 30%">
+        <div class="score-label">Headline</div>
+        <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+        <div class="score-number">3</div>
+        <div class="score-note">Try positioning the headline toward your ICP. Right now it reads broad and there is a strong opportunity to make it more specific.</div>
+      </div>
+      <div class="score-row" style="--score-color: #EF4444; --score-width: 20%">
+        <div class="score-label">Banner</div>
+        <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+        <div class="score-number">2</div>
+        <div class="score-note">Consider using this space to bring social proof and a clear next step for visitors.</div>
+      </div>
+      <div class="score-row" style="--score-color: #F59E0B; --score-width: 60%">
+        <div class="score-label">About Section</div>
+        <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+        <div class="score-number">6</div>
+        <div class="score-note">Strong content throughout. Try strengthening the opening statement and adding a CTA at the end.</div>
+      </div>
+      <div class="score-row" style="--score-color: #EF4444; --score-width: 20%">
+        <div class="score-label">Featured Section</div>
+        <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+        <div class="score-number">2</div>
+        <div class="score-note">The biggest growth opportunity on the profile. Setting this up for lead capture would compound over time.</div>
+      </div>
+      <div class="score-row" style="--score-color: #22C55E; --score-width: 70%">
+        <div class="score-label">Experience</div>
+        <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+        <div class="score-number">7</div>
+        <div class="score-note">Strong structure that shows real traction. Improve it by adding outcome metrics where possible.</div>
+      </div>
+      <div class="score-row" style="--score-color: #F59E0B; --score-width: 60%">
+        <div class="score-label">Post Quality</div>
+        <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+        <div class="score-number">6</div>
+        <div class="score-note">Good storytelling instincts. Try reducing hashtag volume and adding more specific CTAs to each post.</div>
+      </div>
+      <div class="score-row" style="--score-color: #EF4444; --score-width: 10%">
+        <div class="score-label">Lead Magnets</div>
+        <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+        <div class="score-number">1</div>
+        <div class="score-note">Not yet in place. This is where profile visits can start converting into qualified conversations.</div>
+      </div>
+      <div class="score-row" style="--score-color: #F59E0B; --score-width: 40%">
+        <div class="score-label">Overall</div>
+        <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+        <div class="score-number">4</div>
+        <div class="score-note">Strong credentials and real experience. The opportunity is in tightening the packaging around them.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 PROFILE IMPROVEMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">02 /</div>
+      <div class="section-title">PROFILE IMPROVEMENTS</div>
+    </div>
+
+    <div class="diagnosis">
+      <div class="diagnosis-tag">Headline</div>
+      <div class="diagnosis-title">Try positioning the headline toward your ICP. This is the single highest-leverage sentence on the profile.</div>
+      <div class="diagnosis-body">
+        The current headline reads broadly and speaks to everyone in general. A contractor or building owner landing on this profile should immediately know it is built for them. Pointing the headline at a specific person and a specific problem makes it far more likely to earn the scroll.
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="compare-box before">
+        <div class="compare-tag">Current</div>
+        <div class="compare-text">"CEO & Founder | Scaling Startups | Turning Innovation into Impact & Marketing into Growth"</div>
+        <div class="compare-note">Try making it more specific to Pixly's ICP and what the product actually solves</div>
+      </div>
+      <div class="compare-box after">
+        <div class="compare-tag">Recommended</div>
+        <div class="compare-text">"CEO @ Pixly | Helping contractors document, prove & protect their work | Construction photo & video software"</div>
+        <div class="compare-note">Your ICP knows immediately this is for them</div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="diagnosis">
+      <div class="diagnosis-tag">Banner</div>
+      <div class="diagnosis-title">The banner is an opportunity to bring social proof and showcase what Pixly does.</div>
+      <div class="diagnosis-body">
+        While the surfing photo gives your profile originality, consider replacing it with something more professional. This space can show Pixly's value, a short testimonial, or a CTA. Look at what Zacharias Dahn (Minuttia) has done with his banner: branded visual, clear value prop, a link. We would recommend something similar.
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="diagnosis">
+      <div class="diagnosis-tag">About Section</div>
+      <div class="diagnosis-title">Try strengthening the opening statement. The content that follows is genuinely strong.</div>
+      <div class="diagnosis-body">
+        The awards, the advisory work, the 20 years of experience, the named brands: all compelling. LinkedIn shows only the first two lines before the "see more" cutoff, so those lines need to earn the click. Consider leading with the problem your ICP lives with every day, then let the credibility follow.
+      </div>
+    </div>
+
+    <div class="about-structure">
+      <div class="about-row">
+        <div class="about-num">1</div>
+        <div class="about-content highlight">
+          <div class="about-label">Hook, above the fold</div>
+          <div class="about-desc">Open with a line that speaks to the problem your ICP is dealing with right now. This is what most visitors will read before deciding to scroll.</div>
+        </div>
+      </div>
+      <div class="about-row">
+        <div class="about-num">2</div>
+        <div class="about-content">
+          <div class="about-label">Credibility block</div>
+          <div class="about-desc">20 years in B2B SaaS, named brands (Apple, Microsoft, Intuit), pitch wins, awards. Keep it to 2-3 tight sentences.</div>
+        </div>
+      </div>
+      <div class="about-row">
+        <div class="about-num">3</div>
+        <div class="about-content">
+          <div class="about-label">Product description</div>
+          <div class="about-desc">What Pixly does and exactly who it is for. Specific verticals, specific problem.</div>
+        </div>
+      </div>
+      <div class="about-row">
+        <div class="about-num">4</div>
+        <div class="about-content">
+          <div class="about-label">Personal line</div>
+          <div class="about-desc">Keep it. It adds a human dimension that profiles often lack.</div>
+        </div>
+      </div>
+      <div class="about-row">
+        <div class="about-num">5</div>
+        <div class="about-content highlight">
+          <div class="about-label">CTA, always at the end</div>
+          <div class="about-desc">Book a demo, grab a free resource, or DM for the checklist. Pick one and make it specific. Right now the section just stops.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 FEATURED SECTION & LEAD MAGNETS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">03 /</div>
+      <div class="section-title">FEATURED SECTION & LEAD MAGNETS</div>
+    </div>
+
+    <div class="diagnosis">
+      <div class="diagnosis-tag">The Opportunity</div>
+      <div class="diagnosis-title">Profile visits are already happening. The Featured section is where they can start converting.</div>
+      <div class="diagnosis-body">
+        Someone reads a post about a contractor heading to court, clicks the profile, reads the About. Then what? Right now there is no clear next step. Setting up the Featured section with even one strong offer would start turning passive visitors into active conversations. Below are four lead magnets built around Pixly's core use cases.
+      </div>
+    </div>
+
+    <div class="magnet-grid">
+      <div class="magnet-card">
+        <div class="magnet-icon">01</div>
+        <div class="magnet-title">Pre-Existing Conditions Checklist</div>
+        <div class="magnet-desc">A one-page guide on what to document before any work starts: surfaces, conditions, access points, and existing damage. Directly tied to Pixly's pre-existing condition tagging feature. Anyone who downloads it has already signaled the core pain.</div>
+        <div class="magnet-cta">Download → collect email → qualify → demo</div>
+      </div>
+      <div class="magnet-card">
+        <div class="magnet-icon">02</div>
+        <div class="magnet-title">Construction Dispute Documentation Guide</div>
+        <div class="magnet-desc">A short guide on how to build a defensible photo record for disputes and claims. Covers time-stamping, geo-tagging, and progress milestones. Directly aligned with Pixly's dispute-reduction positioning and the stories Lee already posts about.</div>
+        <div class="magnet-cta">DM keyword → automated delivery → follow-up</div>
+      </div>
+      <div class="magnet-card">
+        <div class="magnet-icon">03</div>
+        <div class="magnet-title">Job Site Photo Standard by Phase</div>
+        <div class="magnet-desc">A practical template showing what to capture at each stage: pre-construction, daily progress, milestones, punch list, and move-out. Maps directly to how Pixly organizes documentation across workspaces and projects.</div>
+        <div class="magnet-cta">Free template → product CTA inside the doc</div>
+      </div>
+      <div class="magnet-card">
+        <div class="magnet-icon">04</div>
+        <div class="magnet-title">Field Documentation ROI Calculator</div>
+        <div class="magnet-desc">A simple tool that helps contractors estimate how much time and risk they are carrying with their current photo workflow. Pixly's "saves 1+ hours per team member per day" claim becomes concrete when they run their own numbers through it.</div>
+        <div class="magnet-cta">Calculator → results page → book a demo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 LINKEDIN FOR CONSTRUCTION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">04 /</div>
+      <div class="section-title">LINKEDIN FOR CONSTRUCTION</div>
+    </div>
+
+    <div class="diagnosis">
+      <div class="diagnosis-tag">Setting Expectations</div>
+      <div class="diagnosis-title">LinkedIn plays a specific role in this vertical and it is worth being clear about what that role is.</div>
+      <div class="diagnosis-body">
+        Your ICP tends to be field-first and not always active on LinkedIn. That is not a reason to deprioritize the channel, but it does change the goal. Rather than expecting high-volume inbound leads, LinkedIn works best here as a credibility layer: it converts cold outreach into warm introductions, and turns skepticism into trust before a deal is ever discussed.
+      </div>
+    </div>
+
+    <div class="channel-matrix">
+      <div class="channel-box yes">
+        <div class="channel-box-title">Where it produces ROI</div>
+        <div class="channel-item"><div class="channel-dot"></div><div>Construction PMs and project directors at larger GCs who are more platform-active</div></div>
+        <div class="channel-item"><div class="channel-dot"></div><div>Contech and proptech investors during fundraising</div></div>
+        <div class="channel-item"><div class="channel-dot"></div><div>Industry association members and adjacent partners</div></div>
+        <div class="channel-item"><div class="channel-dot"></div><div>Pre-warming cold outreach targets before the first email lands</div></div>
+      </div>
+      <div class="channel-box no">
+        <div class="channel-box-title">Where to set realistic goals</div>
+        <div class="channel-item"><div class="channel-dot"></div><div>Volume lead gen for field-level subcontractors</div></div>
+        <div class="channel-item"><div class="channel-dot"></div><div>Replacing direct outbound or trade show presence</div></div>
+        <div class="channel-item"><div class="channel-dot"></div><div>Driving immediate demo bookings without a funnel behind it</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 POST IMPROVEMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">05 /</div>
+      <div class="section-title">POST IMPROVEMENTS</div>
+    </div>
+
+    <div class="diagnosis">
+      <div class="diagnosis-tag">What Is Working</div>
+      <div class="diagnosis-title">The posts that come from real experience are the ones worth doubling down on.</div>
+      <div class="diagnosis-body">
+        The contractor heading to court the next morning. The Canadian customer caught in tariff politics. The offline mode feature shipped for field teams without signal. These posts work because they are specific, true, and put a real person at the center of the story. That instinct is the right one. The refinements below are about making those posts perform as well as they deserve to.
+      </div>
+    </div>
+
+    <div class="post-breakdown">
+      <div class="post-item">
+        <div class="post-original">"#construction #constructiontech #riskmanagement #contractors #projectmanagement #disputes"</div>
+        <div class="post-verdict">
+          <strong>Recommendation</strong>
+          Try pulling these back to 3 per post, only the ones most relevant to the content. A cleaner close puts the focus on the CTA rather than the tag list.
+        </div>
+      </div>
+      <div class="post-item">
+        <div class="post-original">"If you want to see how Pixly helps contractors create defensible documentation, let's connect."</div>
+        <div class="post-verdict">
+          <strong>Recommendation</strong>
+          Try replacing this with a specific, low-friction action. For example: "DM me 'dispute' and I'll send you our documentation guide." Specific CTAs consistently get more responses than open-ended ones.
+        </div>
+      </div>
+      <div class="post-item">
+        <div class="post-original">Christmas party post, BIA lunch post, team celebration posts</div>
+        <div class="post-verdict">
+          <strong>Recommendation</strong>
+          These are good for showing culture. We would suggest spacing them out (once per quarter) so the feed stays focused on content that speaks directly to the ICP.
+        </div>
+      </div>
+      <div class="post-item">
+        <div class="post-original">Heavy bullet list structure used in most posts</div>
+        <div class="post-verdict">
+          <strong>Recommendation</strong>
+          Try mixing in more narrative-style posts. The Canadian customer story and the contractor-before-court posts are the strongest in the feed. More of that format would likely improve reach and engagement.
+        </div>
+      </div>
+    </div>
+
+    <div class="framework">
+      <div class="framework-header">Post structure that consistently performs for founder content</div>
+      <div class="framework-row">
+        <div class="framework-label">HOOK</div>
+        <div class="framework-content">
+          One sentence. Specific and slightly uncomfortable. The reader should feel something before they know what the post is about.
+          <em>"A contractor called me the night before his court date. He said: I wish we'd been using Pixly six months ago."</em>
+        </div>
+      </div>
+      <div class="framework-row">
+        <div class="framework-label">TENSION</div>
+        <div class="framework-content">2 to 4 short lines. One idea per line. Put the reader inside the problem before offering anything resembling a solution.</div>
+      </div>
+      <div class="framework-row">
+        <div class="framework-label">INSIGHT</div>
+        <div class="framework-content">What does this mean for someone in their position? Make it transferable, not a product pitch. A principle they can apply to their own work.</div>
+      </div>
+      <div class="framework-row">
+        <div class="framework-label">TAKEAWAY</div>
+        <div class="framework-content">One clear sentence. The thing they should remember. Write it so it could be screenshotted and shared without context.</div>
+      </div>
+      <div class="framework-row">
+        <div class="framework-label">CTA</div>
+        <div class="framework-content">
+          Specific and frictionless. Something like: "I put together a free guide for this. DM me 'docs' and I'll send it over."
+          <em>Every post should give someone a clear next step.</em>
+        </div>
+      </div>
+      <div class="framework-row">
+        <div class="framework-label">TAGS</div>
+        <div class="framework-content">3 hashtags. Relevant. End of post.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 WHERE TO START -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">06 /</div>
+      <div class="section-title">WHERE TO START</div>
+    </div>
+
+    <div class="priority-list">
+      <div class="priority-item top">
+        <div class="priority-num">01</div>
+        <div class="priority-content">
+          <div class="priority-action">Set up the Featured section with at least one lead magnet</div>
+          <div class="priority-why">The pre-existing conditions checklist or dispute guide are the fastest to produce and highest signal for Pixly's ICP. This is the change that starts turning existing profile traffic into qualified conversations.</div>
+        </div>
+      </div>
+      <div class="priority-item top">
+        <div class="priority-num">02</div>
+        <div class="priority-content">
+          <div class="priority-action">Update the headline to speak to your ICP and product</div>
+          <div class="priority-why">Takes 10 minutes. Affects every impression, every search result, every time someone sees the name next to a comment or post. Try positioning it toward contractors and what Pixly actually solves.</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">03</div>
+        <div class="priority-content">
+          <div class="priority-action">Update the banner with something more professional and a CTA</div>
+          <div class="priority-why">Banner and Featured section working together gives every profile visit a clear next step.</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">04</div>
+        <div class="priority-content">
+          <div class="priority-action">Strengthen the About opener and add a CTA at the end</div>
+          <div class="priority-why">The content is already there. Try leading with a line that speaks to the problem the ICP faces. Close with one specific action: demo booking, free resource, or DM.</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">05</div>
+        <div class="priority-content">
+          <div class="priority-action">Reduce hashtags to 3 per post going forward</div>
+          <div class="priority-why">Keeps posts clean and puts the focus back on the CTA. Apply this from the next post onwards.</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">06</div>
+        <div class="priority-content">
+          <div class="priority-action">Write more narrative posts alongside list posts</div>
+          <div class="priority-why">The contractor before court, the Canadian customer: those posts consistently outperform structured lists. A good ratio is 2 narrative posts for every 1 list post.</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">07</div>
+        <div class="priority-content">
+          <div class="priority-action">Add a specific, trackable CTA to every post</div>
+          <div class="priority-why">Try replacing "let's connect" with something measurable: a DM keyword, a link to a resource, or a demo booking. One clear action per post.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="footer-brand">CLICK <span>CULT</span></div>
+      <div class="footer-tagline" style="margin-top: 6px">Growth infrastructure that makes your company impossible to ignore</div>
+    </div>
+    <div style="text-align: right">
+      <div class="footer-tagline">Prepared for Lee Mills / Pixly</div>
+      <div class="footer-tagline" style="margin-top: 4px">February 2026</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
